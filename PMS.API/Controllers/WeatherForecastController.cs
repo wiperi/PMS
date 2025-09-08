@@ -1,32 +1,70 @@
+using System.Net.Http.Headers;
 using Microsoft.AspNetCore.Mvc;
+using PMS.Business.DTO;
+using PMS.Business.Helpers;
+using PMS.Domain.Entities;
 
 namespace PMS.API.Controllers;
 
 [ApiController]
-[Route("[controller]")]
-public class WeatherForecastController : ControllerBase
+[Route("/api/[controller]")]
+public class PaintProductsController : ControllerBase
 {
-    private static readonly string[] Summaries = new[]
+    // private static readonly string[] Summaries = new[]
+    // {
+    //     "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
+    // };
+
+    private static readonly List<GetPaintProductDTO> PaintProducts = new()
     {
-        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
+        new GetPaintProductDTO { Id = 1, Name = "Super White", Category = "Interior", Series = "Premium", PricePerLitre = 19.99M, Color = Domain.Enums.PaintColor.White, GlossLevel = Domain.Enums.GlossLevel.Matte, BaseType = Domain.Enums.BaseType.WaterBased, Size = "1L", Stock = 50 },
+        new GetPaintProductDTO { Id = 2, Name = "Ocean Blue", Category = "Interior", Series = "Deluxe", PricePerLitre = 24.99M, Color = Domain.Enums.PaintColor.Blue, GlossLevel = Domain.Enums.GlossLevel.Satin, BaseType = Domain.Enums.BaseType.OilBased, Size = "1L", Stock = 30 }
     };
 
-    private readonly ILogger<WeatherForecastController> _logger;
+    private readonly ILogger<PaintProductsController> _logger;
 
-    public WeatherForecastController(ILogger<WeatherForecastController> logger)
+    public PaintProductsController(ILogger<PaintProductsController> logger)
     {
         _logger = logger;
     }
 
-    [HttpGet(Name = "GetWeatherForecast")]
-    public IEnumerable<WeatherForecast> Get()
+    [HttpGet]
+    public ActionResult<IEnumerable<GetPaintProductDTO>> GetAll()
     {
-        return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        _logger.LogInformation("Retrieving all paint products.");
+        return Ok(
+            new ServiceMessage<IEnumerable<GetPaintProductDTO>>
+            {
+                IsSucceed = true,
+                Message = "Paint products retrieved successfully.",
+                Count = PaintProducts.Count,
+                Data = PaintProducts
+            }
+        );
+    }
+
+    [HttpGet("{id}")]
+    public ActionResult<GetPaintProductDTO> Get(int id)
+    {
+        _logger.LogInformation("Retrieving paint product by ID.");
+
+        var product = PaintProducts.Find(p => p.Id == id);
+        if (product is null)
         {
-            Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            TemperatureC = Random.Shared.Next(-20, 55),
-            Summary = Summaries[Random.Shared.Next(Summaries.Length)]
-        })
-        .ToArray();
+            return NotFound(new ServiceMessage
+            {
+                IsSucceed = false,
+                Message = "Paint product not found."
+            });
+        }
+        else
+        {
+            return Ok(new ServiceMessage<GetPaintProductDTO>
+            {
+                IsSucceed = true,
+                Message = "Paint product retrieved successfully.",
+                Data = product
+            });
+        }
     }
 }
