@@ -2,7 +2,7 @@ using System.Net.Http.Headers;
 using Microsoft.AspNetCore.Mvc;
 using PMS.Business.DTO;
 using PMS.Business.Helpers;
-using PMS.Domain.Entities;
+using PMS.Models.Entities;
 
 namespace PMS.API.Controllers;
 
@@ -17,8 +17,8 @@ public class PaintProductsController : ControllerBase
 
     private static readonly List<GetPaintProductDTO> PaintProducts = new()
     {
-        new GetPaintProductDTO { Id = 1, Name = "Super White", Category = "Interior", Series = "Premium", PricePerLitre = 19.99M, Color = Domain.Enums.PaintColor.White, GlossLevel = Domain.Enums.GlossLevel.Matte, BaseType = Domain.Enums.BaseType.WaterBased, Size = "1L", Stock = 50 },
-        new GetPaintProductDTO { Id = 2, Name = "Ocean Blue", Category = "Interior", Series = "Deluxe", PricePerLitre = 24.99M, Color = Domain.Enums.PaintColor.Blue, GlossLevel = Domain.Enums.GlossLevel.Satin, BaseType = Domain.Enums.BaseType.OilBased, Size = "1L", Stock = 30 }
+        new GetPaintProductDTO { Id = 1, Name = "Super White", Category = "Interior", Series = "Premium", PricePerLitre = 19.99M, Color = PMS.Models.Enums.PaintColor.White, GlossLevel = PMS.Models.Enums.GlossLevel.Matte, BaseType = PMS.Models.Enums.BaseType.WaterBased, Size = "1L", Stock = 50 },
+        new GetPaintProductDTO { Id = 2, Name = "Ocean Blue", Category = "Interior", Series = "Deluxe", PricePerLitre = 24.99M, Color = PMS.Models.Enums.PaintColor.Blue, GlossLevel = PMS.Models.Enums.GlossLevel.Satin, BaseType = PMS.Models.Enums.BaseType.OilBased, Size = "1L", Stock = 30 }
     };
 
     private readonly ILogger<PaintProductsController> _logger;

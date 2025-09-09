@@ -1,6 +1,6 @@
 using System;
 
-using PMS.Domain.Enums;
+using PMS.Models.Enums;
 namespace PMS.Business.DTO;
 
 public class GetPaintProductDTO
