@@ -1,6 +1,6 @@
-using PMS.Domain.Enums;
+using PMS.Models.Enums;
 
-namespace PMS.Domain.Entities;
+namespace PMS.Models.Entities;
 
 public class PaintProduct
 {

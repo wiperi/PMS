@@ -12,7 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="../PMS.Business/PMS.Business.csproj" />
-    <ProjectReference Include="../PMS.Domain/PMS.Domain.csproj" />
+    <ProjectReference Include="../PMS.Domain/PMS.Models.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,4 +1,4 @@
-namespace PMS.Domain.Enums;
+namespace PMS.Models.Enums;
 
 public enum GlossLevel
 {
