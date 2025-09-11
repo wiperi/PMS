@@ -6,7 +6,7 @@ namespace PMS.Business.DTO;
 
 public class CreatePaintProductDTO
 {
-    public int Id { get; set; }
+    public required int Id { get; set; }
     public required string Name { get; set; }
     public required decimal PricePerLitre { get; set; }
     public required PaintColor Color { get; set; }

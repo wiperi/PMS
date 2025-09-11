@@ -17,12 +17,15 @@ builder.Services.AddDbContext<PmsDbContext>(options =>
 
 // AutoMapper
 builder.Services.AddAutoMapper(typeof(PMS.Business.Mappings.PaintProductProfile));
+builder.Services.AddAutoMapper(typeof(PMS.Business.Mappings.PaintProductStockProfile));
 
 // Services
 builder.Services.AddScoped<IPaintProductService, PaintProductService>();
+builder.Services.AddScoped<IPaintProductStockService, PaintProductStockService>();
 
 // Repositories
 builder.Services.AddScoped<IPaintProductRepository, PaintProductRepository>();
+builder.Services.AddScoped<IPaintProductStockRepository, PaintProductStockRepository>();
 
 // Controllers
 builder.Services.AddControllers();
