@@ -1,5 +1,5 @@
 using System;
-
+using PMS.Models.Entities;
 using PMS.Models.Enums;
 namespace PMS.Business.DTO;
 
@@ -13,4 +13,5 @@ public class GetPaintProductDTO
     public required BaseType BaseType { get; set; }
     public required string Size { get; set; }
     public required int Stock { get; set; }
+    public required ICollection<PaintProductStock> PaintProductStocks { get; set; } = null!;
 }

@@ -36,4 +36,7 @@
     dotnet build PMS.API
 
     # Run the API project
-    dotnet run --project PMS.API
+    dotnet watch run --project ./PMS.API
+
+    # Run tests
+    dotnet test PMS.Tests
