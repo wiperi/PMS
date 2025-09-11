@@ -18,7 +18,7 @@
   <ItemGroup>
     <ProjectReference Include="../PMS.Business/PMS.Business.csproj" />
     <ProjectReference Include="../PMS.Models/PMS.Models.csproj" />
-    <ProjectReference Include="..\PMS.DataAccess\PMS.DataAccess.csproj" />
+    <ProjectReference Include="../PMS.DataAccess/PMS.DataAccess.csproj" />
   </ItemGroup>
 
 </Project>

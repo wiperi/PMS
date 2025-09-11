@@ -1,7 +1,9 @@
 using System.Net.Http.Headers;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Razor.TagHelpers;
 using PMS.Business.DTO;
 using PMS.Business.Helpers;
+using PMS.Business.Interfaces;
 using PMS.Models.Entities;
 
 namespace PMS.API.Controllers;
@@ -10,10 +12,8 @@ namespace PMS.API.Controllers;
 [Route("/api/[controller]")]
 public class PaintProductsController : ControllerBase
 {
-    // private static readonly string[] Summaries = new[]
-    // {
-    //     "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    // };
+    private readonly IPaintProductService _paintProductService;
+    private readonly ILogger<PaintProductsController> _logger;
 
     private static readonly List<GetPaintProductDTO> PaintProducts = new()
     {
@@ -21,11 +21,12 @@ public class PaintProductsController : ControllerBase
         new GetPaintProductDTO { Id = 2, Name = "Ocean Blue", Category = "Interior", Series = "Deluxe", PricePerLitre = 24.99M, Color = PMS.Models.Enums.PaintColor.Blue, GlossLevel = PMS.Models.Enums.GlossLevel.Satin, BaseType = PMS.Models.Enums.BaseType.OilBased, Size = "1L", Stock = 30 }
     };
 
-    private readonly ILogger<PaintProductsController> _logger;
 
-    public PaintProductsController(ILogger<PaintProductsController> logger)
+    public PaintProductsController(ILogger<PaintProductsController> logger,
+        IPaintProductService paintProductService)
     {
         _logger = logger;
+        _paintProductService = paintProductService;
     }
 
     [HttpGet]
@@ -67,4 +68,18 @@ public class PaintProductsController : ControllerBase
             });
         }
     }
+
+    [HttpPost]
+    public async Task<ActionResult<CreatePaintProductDTO>> CreateAsync([FromBody] CreatePaintProductDTO newProduct)
+    {
+        await _paintProductService.CreateAsync(newProduct);
+        
+        return Ok(new ServiceMessage<CreatePaintProductDTO>
+        {
+            IsSucceed = true,
+            Message = "Paint product created successfully.",
+            Data = newProduct
+        });
+    }
 }
+
