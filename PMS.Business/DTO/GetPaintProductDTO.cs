@@ -14,4 +14,5 @@ public class GetPaintProductDTO
     public required string Size { get; set; }
     public required int Stock { get; set; }
     public required ICollection<PaintProductStock> PaintProductStocks { get; set; } = null!;
+    public DateTime CreatedAt { get; set; }
 }

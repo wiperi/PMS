@@ -57,7 +57,8 @@ public class PmsDbContext : DbContext
                 .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
             entity.HasMany(e => e.PaintProductStocks)
-                .WithOne(e => e.Product)
+                .WithOne(s => s.PaintProduct)
+                .HasForeignKey(e => e.PaintProductId)
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Cascade);
         });
@@ -128,7 +129,8 @@ public class PmsDbContext : DbContext
                 .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
             entity.HasOne(e => e.Customer)
-                .WithMany()
+                .WithMany(e => e.Orders)
+                .HasForeignKey(e => e.CustomerId)
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
         });
@@ -154,6 +156,7 @@ public class PmsDbContext : DbContext
 
             entity.HasMany(e => e.PaintSeries)
                 .WithOne(e => e.Brand)
+                .HasForeignKey(e => e.BrandId)
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Cascade);
         });

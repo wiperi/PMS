@@ -69,7 +69,7 @@ public class PaintProductsController : ControllerBase
     {
         await _paintProductService.CreateAsync(newProduct);
 
-        return Ok(new ServiceMessage<CreatePaintProductDTO>
+        return CreatedAtAction(nameof(GetAsync), new { id = newProduct.Id }, new ServiceMessage<CreatePaintProductDTO>
         {
             IsSucceed = true,
             Message = "Paint product created successfully.",

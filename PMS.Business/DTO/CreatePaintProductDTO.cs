@@ -14,5 +14,4 @@ public class CreatePaintProductDTO
     public required BaseType BaseType { get; set; }
     public required string Size { get; set; }
     public required int Stock { get; set; }
-    public required ICollection<PaintProductStock> PaintProductStocks { get; set; } = null!;
 }

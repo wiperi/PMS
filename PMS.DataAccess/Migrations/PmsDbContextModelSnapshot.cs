@@ -152,7 +152,7 @@ namespace PMS.DataAccess.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<int>("ProductId")
+                    b.Property<int>("PaintProductId")
                         .HasColumnType("integer");
 
                     b.Property<int>("StockQuantity")
@@ -160,7 +160,7 @@ namespace PMS.DataAccess.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ProductId");
+                    b.HasIndex("PaintProductId");
 
                     b.ToTable("PaintProductStocks");
                 });
@@ -247,7 +247,7 @@ namespace PMS.DataAccess.Migrations
             modelBuilder.Entity("PMS.Models.Entities.Order", b =>
                 {
                     b.HasOne("PMS.Models.Entities.User", "Customer")
-                        .WithMany()
+                        .WithMany("Orders")
                         .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -257,13 +257,13 @@ namespace PMS.DataAccess.Migrations
 
             modelBuilder.Entity("PMS.Models.Entities.PaintProductStock", b =>
                 {
-                    b.HasOne("PMS.Models.Entities.PaintProduct", "Product")
+                    b.HasOne("PMS.Models.Entities.PaintProduct", "PaintProduct")
                         .WithMany("PaintProductStocks")
-                        .HasForeignKey("ProductId")
+                        .HasForeignKey("PaintProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Product");
+                    b.Navigation("PaintProduct");
                 });
 
             modelBuilder.Entity("PMS.Models.Entities.PaintSeries", b =>
@@ -285,6 +285,11 @@ namespace PMS.DataAccess.Migrations
             modelBuilder.Entity("PMS.Models.Entities.PaintProduct", b =>
                 {
                     b.Navigation("PaintProductStocks");
+                });
+
+            modelBuilder.Entity("PMS.Models.Entities.User", b =>
+                {
+                    b.Navigation("Orders");
                 });
 #pragma warning restore 612, 618
         }
