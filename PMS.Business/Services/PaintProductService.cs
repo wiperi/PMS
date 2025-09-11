@@ -7,17 +7,19 @@ public class PaintProductService : IPaintProductService
 {
     public Task<CreatePaintProductDTO> CreateAsync(CreatePaintProductDTO createPaintProductDTO)
     {
-        Console.WriteLine("Creating a new paint product...");
+        Console.WriteLine("[Services]: Creating a new paint product...");
         return Task.FromResult(createPaintProductDTO);
     }
 
     public Task<IEnumerable<GetPaintProductDTO>> GetAllAsync()
     {
-        throw new NotImplementedException();
+        Console.WriteLine("[Services]: Retrieving all paint products...");
+        return Task.FromResult<IEnumerable<GetPaintProductDTO>>(new List<GetPaintProductDTO>());
     }
 
-    public Task<GetPaintProductDTO?> GetByIdAsync(int id)
+    public async Task<GetPaintProductDTO?> GetByIdAsync(int id)
     {
-        throw new NotImplementedException();
+        Console.WriteLine($"[Services]: Retrieving paint product with ID: {id}...");
+        return await Task.FromResult<GetPaintProductDTO?>(null);
     }
 }

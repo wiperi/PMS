@@ -30,26 +30,28 @@ public class PaintProductsController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<IEnumerable<GetPaintProductDTO>> GetAll()
+    public async Task<ActionResult<IEnumerable<GetPaintProductDTO>>> GetAllAsync()
     {
-        _logger.LogInformation("Retrieving all paint products.");
+        _logger.LogInformation("[Controller]: Retrieving all paint products.");
+        var products = await _paintProductService.GetAllAsync();
         return Ok(
             new ServiceMessage<IEnumerable<GetPaintProductDTO>>
             {
                 IsSucceed = true,
                 Message = "Paint products retrieved successfully.",
-                Count = PaintProducts.Count,
-                Data = PaintProducts
+                Count = products.Count(),
+                Data = products,
             }
         );
     }
 
     [HttpGet("{id}")]
-    public ActionResult<GetPaintProductDTO> Get(int id)
+    public async Task<ActionResult<GetPaintProductDTO>> GetAsync(int id)
     {
-        _logger.LogInformation("Retrieving paint product by ID.");
+        _logger.LogInformation("[Controller]: Retrieving paint product by ID.");
 
-        var product = PaintProducts.Find(p => p.Id == id);
+        var product = await _paintProductService.GetByIdAsync(id);
+        
         if (product is null)
         {
             return NotFound(new ServiceMessage
@@ -73,7 +75,7 @@ public class PaintProductsController : ControllerBase
     public async Task<ActionResult<CreatePaintProductDTO>> CreateAsync([FromBody] CreatePaintProductDTO newProduct)
     {
         await _paintProductService.CreateAsync(newProduct);
-        
+
         return Ok(new ServiceMessage<CreatePaintProductDTO>
         {
             IsSucceed = true,

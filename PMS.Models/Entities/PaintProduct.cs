@@ -15,7 +15,4 @@ public class PaintProduct
     public required string Size { get; set; }
     public required int Stock { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-    // public PaintCategory Category { get; set; } = null!;
-    // public PaintSeries Series { get; set; } = null!;
 }
