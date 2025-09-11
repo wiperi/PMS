@@ -34,9 +34,6 @@ namespace PMS.DataAccess.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("CategoryId")
-                        .HasColumnType("integer");
-
                     b.Property<string>("Color")
                         .IsRequired()
                         .HasColumnType("text");
@@ -58,9 +55,6 @@ namespace PMS.DataAccess.Migrations
                     b.Property<decimal>("PricePerLitre")
                         .HasPrecision(10, 2)
                         .HasColumnType("numeric(10,2)");
-
-                    b.Property<int>("SeriesId")
-                        .HasColumnType("integer");
 
                     b.Property<string>("Size")
                         .IsRequired()

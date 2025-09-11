@@ -15,13 +15,6 @@ public class PaintProductsController : ControllerBase
     private readonly IPaintProductService _paintProductService;
     private readonly ILogger<PaintProductsController> _logger;
 
-    private static readonly List<GetPaintProductDTO> PaintProducts = new()
-    {
-        new GetPaintProductDTO { Id = 1, Name = "Super White", Category = "Interior", Series = "Premium", PricePerLitre = 19.99M, Color = PMS.Models.Enums.PaintColor.White, GlossLevel = PMS.Models.Enums.GlossLevel.Matte, BaseType = PMS.Models.Enums.BaseType.WaterBased, Size = "1L", Stock = 50 },
-        new GetPaintProductDTO { Id = 2, Name = "Ocean Blue", Category = "Interior", Series = "Deluxe", PricePerLitre = 24.99M, Color = PMS.Models.Enums.PaintColor.Blue, GlossLevel = PMS.Models.Enums.GlossLevel.Satin, BaseType = PMS.Models.Enums.BaseType.OilBased, Size = "1L", Stock = 30 }
-    };
-
-
     public PaintProductsController(ILogger<PaintProductsController> logger,
         IPaintProductService paintProductService)
     {
@@ -51,7 +44,7 @@ public class PaintProductsController : ControllerBase
         _logger.LogInformation("[Controller]: Retrieving paint product by ID.");
 
         var product = await _paintProductService.GetByIdAsync(id);
-        
+
         if (product is null)
         {
             return NotFound(new ServiceMessage

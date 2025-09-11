@@ -15,6 +15,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<PmsDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
+// AutoMapper
+builder.Services.AddAutoMapper(typeof(PMS.Business.Mappings.PaintProductProfile));
+
 // Services
 builder.Services.AddScoped<IPaintProductService, PaintProductService>();
 
