@@ -18,7 +18,7 @@ public class PaintProductService : IPaintProductService
         _mapper = mapper;
     }
 
-    public async Task<CreatePaintProductDTO> CreateAsync(CreatePaintProductDTO createPaintProductDTO)
+    public async Task<GetPaintProductDTO> CreateAsync(CreatePaintProductDTO createPaintProductDTO)
     {
         Console.WriteLine("[Services]: Creating a new paint product...");
 
@@ -29,7 +29,7 @@ public class PaintProductService : IPaintProductService
         await _repository.CreateAsync(entity);
 
         // Return the created product as DTO
-        return _mapper.Map<CreatePaintProductDTO>(entity);
+        return _mapper.Map<GetPaintProductDTO>(entity);
     }
 
     public async Task<IEnumerable<GetPaintProductDTO>> GetAllAsync()

@@ -52,11 +52,11 @@ public class PaintProductsController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<ServiceMessage<CreatePaintProductDTO>>> CreateAsync([FromBody] CreatePaintProductDTO newProduct)
+    public async Task<ActionResult<ServiceMessage<GetPaintProductDTO>>> CreateAsync([FromBody] CreatePaintProductDTO newProduct)
     {
         var createdProduct = await _paintProductService.CreateAsync(newProduct);
 
-        return CreatedAtAction(nameof(GetAsync), new { id = createdProduct.Id }, new ServiceMessage<CreatePaintProductDTO>
+        return CreatedAtAction(nameof(GetAsync), new { id = createdProduct.Id }, new ServiceMessage<GetPaintProductDTO>
         {
             IsSucceed = true,
             Message = "Paint product created successfully.",
