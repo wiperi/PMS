@@ -4,7 +4,7 @@ public class PaintProductStock
 {
     public int Id { get; set; }
     public int PaintProductId { get; set; }
-    public PaintProduct PaintProduct { get; set; } = null!;
+    public required PaintProduct PaintProduct { get; set; }
     public int StockQuantity { get; set; }
     public DateTime LastUpdatedAt { get; set; }
 }

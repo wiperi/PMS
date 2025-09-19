@@ -13,6 +13,6 @@ public class GetPaintProductDTO
     public required BaseType BaseType { get; set; }
     public required string Size { get; set; }
     public required int Stock { get; set; }
-    public required ICollection<PaintProductStock> PaintProductStocks { get; set; } = null!;
+    public required ICollection<PaintProductStock> PaintProductStocks { get; set; }
     public DateTime CreatedAt { get; set; }
 }
