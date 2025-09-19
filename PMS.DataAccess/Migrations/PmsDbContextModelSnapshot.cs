@@ -22,6 +22,21 @@ namespace PMS.DataAccess.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("OrderPaintProduct", b =>
+                {
+                    b.Property<int>("OrdersId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PaintProductsId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("OrdersId", "PaintProductsId");
+
+                    b.HasIndex("PaintProductsId");
+
+                    b.ToTable("OrderPaintProduct");
+                });
+
             modelBuilder.Entity("PMS.Models.Entities.Order", b =>
                 {
                     b.Property<int>("Id")
@@ -242,6 +257,21 @@ namespace PMS.DataAccess.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("OrderPaintProduct", b =>
+                {
+                    b.HasOne("PMS.Models.Entities.Order", null)
+                        .WithMany()
+                        .HasForeignKey("OrdersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("PMS.Models.Entities.PaintProduct", null)
+                        .WithMany()
+                        .HasForeignKey("PaintProductsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("PMS.Models.Entities.Order", b =>

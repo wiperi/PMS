@@ -14,4 +14,6 @@ public class PaintProduct
     public required int Stock { get; set; }
     public required ICollection<PaintProductStock> PaintProductStocks { get; set; }
     public DateTime CreatedAt { get; set; }
+
+    public required ICollection<Order> Orders { get; set; }
 }

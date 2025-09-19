@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
 using PMS.Models.Entities;
 
 namespace PMS.DataAccess;
@@ -133,6 +134,9 @@ public class PmsDbContext : DbContext
                 .HasForeignKey(e => e.CustomerId)
                 .IsRequired()
                 .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasMany(e => e.PaintProducts)
+                .WithMany(e => e.Orders);
         });
 
         modelBuilder.Entity<PaintBrand>(entity =>
