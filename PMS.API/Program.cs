@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using PMS.API.Middleware;
 using PMS.Business.Interfaces;
 using PMS.Business.Services;
 using PMS.DataAccess;
@@ -45,6 +46,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Global error handling middleware
+app.UseMiddleware<GlobalErrorHandlingMiddleware>();
 
 app.UseAuthorization();
 

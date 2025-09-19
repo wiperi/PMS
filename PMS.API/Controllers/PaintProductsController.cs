@@ -23,46 +23,44 @@ public class PaintProductsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<GetPaintProductDTO>>> GetAllAsync()
+    public async Task<ActionResult<ServiceMessage<IEnumerable<GetPaintProductDTO>>>> GetAllAsync()
     {
         _logger.LogInformation("[Controller]: Retrieving all paint products.");
         var products = await _paintProductService.GetAllAsync();
-        return Ok(
-            new ServiceMessage<IEnumerable<GetPaintProductDTO>>
-            {
-                IsSucceed = true,
-                Message = "Paint products retrieved successfully.",
-                Count = products.Count(),
-                Data = products,
-            }
-        );
+        return Ok(new ServiceMessage<IEnumerable<GetPaintProductDTO>>
+        {
+            IsSucceed = true,
+            Message = "Paint products retrieved successfully.",
+            Count = products.Count(),
+            Data = products,
+        });
     }
 
     [HttpGet("{id}")]
-    public async Task<ActionResult<GetPaintProductDTO>> GetAsync(int id)
+    public async Task<ActionResult<ServiceMessage<GetPaintProductDTO>>> GetAsync(int id)
     {
         _logger.LogInformation("[Controller]: Retrieving paint product by ID.");
 
-        var result = await _paintProductService.GetByIdAsync(id);
+        var product = await _paintProductService.GetByIdAsync(id);
 
-        if (!result.IsSucceed)
+        return Ok(new ServiceMessage<GetPaintProductDTO>
         {
-            return NotFound(result);
-        }
-
-        return Ok(result);
+            IsSucceed = true,
+            Message = "Paint product retrieved successfully.",
+            Data = product
+        });
     }
 
     [HttpPost]
-    public async Task<ActionResult<CreatePaintProductDTO>> CreateAsync([FromBody] CreatePaintProductDTO newProduct)
+    public async Task<ActionResult<ServiceMessage<CreatePaintProductDTO>>> CreateAsync([FromBody] CreatePaintProductDTO newProduct)
     {
-        await _paintProductService.CreateAsync(newProduct);
+        var createdProduct = await _paintProductService.CreateAsync(newProduct);
 
-        return CreatedAtAction(nameof(GetAsync), new { id = newProduct.Id }, new ServiceMessage<CreatePaintProductDTO>
+        return CreatedAtAction(nameof(GetAsync), new { id = createdProduct.Id }, new ServiceMessage<CreatePaintProductDTO>
         {
             IsSucceed = true,
             Message = "Paint product created successfully.",
-            Data = newProduct
+            Data = createdProduct
         });
     }
 }
