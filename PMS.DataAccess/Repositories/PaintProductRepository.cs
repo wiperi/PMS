@@ -18,14 +18,9 @@ public class PaintProductRepository : IPaintProductRepository
         return await _context.PaintProducts.ToListAsync();
     }
 
-    public async Task<PaintProduct> GetByIdAsync(int id)
+    public async Task<PaintProduct?> GetByIdAsync(int id)
     {
-        var product = await _context.PaintProducts.FindAsync(id);
-        if (product == null)
-        {
-            throw new KeyNotFoundException($"Paint product with ID {id} not found.");
-        }
-        return product;
+        return await _context.PaintProducts.FindAsync(id);
     }
 
     public async Task CreateAsync(PaintProduct entity)

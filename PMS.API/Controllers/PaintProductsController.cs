@@ -43,25 +43,14 @@ public class PaintProductsController : ControllerBase
     {
         _logger.LogInformation("[Controller]: Retrieving paint product by ID.");
 
-        var product = await _paintProductService.GetByIdAsync(id);
+        var result = await _paintProductService.GetByIdAsync(id);
 
-        if (product is null)
+        if (!result.IsSucceed)
         {
-            return NotFound(new ServiceMessage
-            {
-                IsSucceed = false,
-                Message = "Paint product not found."
-            });
+            return NotFound(result);
         }
-        else
-        {
-            return Ok(new ServiceMessage<GetPaintProductDTO>
-            {
-                IsSucceed = true,
-                Message = "Paint product retrieved successfully.",
-                Data = product
-            });
-        }
+
+        return Ok(result);
     }
 
     [HttpPost]

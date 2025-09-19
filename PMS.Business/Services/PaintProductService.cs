@@ -1,5 +1,6 @@
 using AutoMapper;
 using PMS.Business.DTO;
+using PMS.Business.Helpers;
 using PMS.Business.Interfaces;
 using PMS.DataAccess.Repositories.Interfaces;
 using PMS.Models.Entities;
@@ -39,18 +40,30 @@ public class PaintProductService : IPaintProductService
         return _mapper.Map<IEnumerable<GetPaintProductDTO>>(entities);
     }
 
-    public async Task<GetPaintProductDTO?> GetByIdAsync(int id)
+    public async Task<ServiceMessage<GetPaintProductDTO>> GetByIdAsync(int id)
     {
         Console.WriteLine($"[Services]: Retrieving paint product with ID: {id}...");
-        
+
         try
         {
             var entity = await _repository.GetByIdAsync(id);
-            return _mapper.Map<GetPaintProductDTO>(entity);
+            var dto = _mapper.Map<GetPaintProductDTO>(entity);
+
+            return new ServiceMessage<GetPaintProductDTO>
+            {
+                IsSucceed = true,
+                Message = "Paint product retrieved successfully.",
+                Data = dto
+            };
         }
         catch (KeyNotFoundException)
         {
-            return null;
+            return new ServiceMessage<GetPaintProductDTO>
+            {
+                IsSucceed = false,
+                Message = "Paint product not found.",
+                Data = default
+            };
         }
     }
 }
