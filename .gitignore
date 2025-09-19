@@ -5,7 +5,7 @@
 
 # My ignores
 CLAUDE.md
-.claude
+.claude/
 
 # dotenv files
 .env

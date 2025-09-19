@@ -5,6 +5,7 @@ using PMS.Business.Services;
 using PMS.DataAccess;
 using PMS.DataAccess.Repositories;
 using PMS.DataAccess.Repositories.Interfaces;
+using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +20,15 @@ builder.Services.AddDbContext<PmsDbContext>(options =>
 // AutoMapper
 builder.Services.AddAutoMapper(typeof(PMS.Business.Mappings.PaintProductProfile));
 builder.Services.AddAutoMapper(typeof(PMS.Business.Mappings.PaintProductStockProfile));
+
+// Serilog
+Log.Logger = new LoggerConfiguration()
+    .ReadFrom.Configuration(builder.Configuration)
+    .Enrich.FromLogContext()
+    .WriteTo.Console() // Console logging
+    .CreateLogger();
+
+builder.Host.UseSerilog();
 
 // Services
 builder.Services.AddScoped<IPaintProductService, PaintProductService>();
