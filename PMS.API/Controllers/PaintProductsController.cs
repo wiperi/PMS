@@ -1,6 +1,7 @@
 using System.Net.Http.Headers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Razor.TagHelpers;
+using PMS.API.Interfaces;
 using PMS.Business.DTO;
 using PMS.Business.Helpers;
 using PMS.Business.Interfaces;
@@ -10,58 +11,10 @@ namespace PMS.API.Controllers;
 
 [ApiController]
 [Route("/api/[controller]")]
-public class PaintProductsController : ControllerBase
+public class PaintProductsController : ICRUDController<CreatePaintProductDTO, GetPaintProductDTO, IPaintProductService>
 {
-    private readonly IPaintProductService _paintProductService;
-    private readonly ILogger<PaintProductsController> _logger;
-
-    public PaintProductsController(ILogger<PaintProductsController> logger,
-        IPaintProductService paintProductService)
+    public PaintProductsController(IPaintProductService service) : base(service)
     {
-        _logger = logger;
-        _paintProductService = paintProductService;
-    }
-
-    [HttpGet]
-    public async Task<ActionResult<ServiceMessage<IEnumerable<GetPaintProductDTO>>>> GetAllAsync()
-    {
-        _logger.LogInformation("[Controller]: Retrieving all paint products.");
-        var products = await _paintProductService.GetAllAsync();
-        return Ok(new ServiceMessage<IEnumerable<GetPaintProductDTO>>
-        {
-            IsSucceed = true,
-            Message = "Paint products retrieved successfully.",
-            Count = products.Count(),
-            Data = products,
-        });
-    }
-
-    [HttpGet("{id}")]
-    public async Task<ActionResult<ServiceMessage<GetPaintProductDTO>>> GetAsync(int id)
-    {
-        _logger.LogInformation("[Controller]: Retrieving paint product by ID.");
-
-        var product = await _paintProductService.GetByIdAsync(id);
-
-        return Ok(new ServiceMessage<GetPaintProductDTO>
-        {
-            IsSucceed = true,
-            Message = "Paint product retrieved successfully.",
-            Data = product
-        });
-    }
-
-    [HttpPost]
-    public async Task<ActionResult<ServiceMessage<GetPaintProductDTO>>> CreateAsync([FromBody] CreatePaintProductDTO newProduct)
-    {
-        var createdProduct = await _paintProductService.CreateAsync(newProduct);
-
-        return CreatedAtAction(nameof(GetAsync), new { id = createdProduct.Id }, new ServiceMessage<GetPaintProductDTO>
-        {
-            IsSucceed = true,
-            Message = "Paint product created successfully.",
-            Data = createdProduct
-        });
     }
 }
 

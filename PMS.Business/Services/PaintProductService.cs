@@ -40,7 +40,7 @@ public class PaintProductService : IPaintProductService
         return _mapper.Map<IEnumerable<GetPaintProductDTO>>(entities);
     }
 
-    public async Task<GetPaintProductDTO> GetByIdAsync(int id)
+    public async Task<GetPaintProductDTO> GetAsync(int id)
     {
         Console.WriteLine($"[Services]: Retrieving paint product with ID: {id}...");
 

@@ -1,5 +1,6 @@
 using AutoMapper;
 using PMS.Business.DTO;
+using PMS.Business.Exceptions;
 using PMS.Business.Interfaces;
 using PMS.DataAccess.Repositories.Interfaces;
 using PMS.Models.Entities;
@@ -17,40 +18,37 @@ public class PaintProductStockService : IPaintProductStockService
         _mapper = mapper;
     }
 
-    public async Task<CreatePaintProductStockDTO> CreateAsync(CreatePaintProductStockDTO createStockDTO)
+    public async Task<GetPaintProductStockDTO> CreateAsync(CreatePaintProductStockDTO createStockDTO)
     {
         Console.WriteLine("[Services]: Creating a new paint product stock...");
-        
+
         // Map DTO to Entity
         var entity = _mapper.Map<PaintProductStock>(createStockDTO);
-        
+
         // Save to database
         await _repository.CreateAsync(entity);
-        
+
         // Return the created stock as DTO
-        return _mapper.Map<CreatePaintProductStockDTO>(entity);
+        return _mapper.Map<GetPaintProductStockDTO>(entity);
     }
 
     public async Task<IEnumerable<GetPaintProductStockDTO>> GetAllAsync()
     {
         Console.WriteLine("[Services]: Retrieving all paint product stocks...");
-        
+
         var entities = await _repository.GetAllAsync();
         return _mapper.Map<IEnumerable<GetPaintProductStockDTO>>(entities);
     }
 
-    public async Task<GetPaintProductStockDTO?> GetByIdAsync(int id)
+    public async Task<GetPaintProductStockDTO> GetAsync(int id)
     {
         Console.WriteLine($"[Services]: Retrieving paint product stock with ID: {id}...");
-        
-        try
+
+        var entity = await _repository.GetByIdAsync(id);
+        if (entity == null)
         {
-            var entity = await _repository.GetByIdAsync(id);
-            return _mapper.Map<GetPaintProductStockDTO>(entity);
+            throw new ResourceNotFoundException("PaintProductStock", id);
         }
-        catch (KeyNotFoundException)
-        {
-            return null;
-        }
+        return _mapper.Map<GetPaintProductStockDTO>(entity);
     }
 }

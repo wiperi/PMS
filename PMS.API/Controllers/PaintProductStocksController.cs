@@ -41,7 +41,7 @@ public class PaintProductStocksController : ControllerBase
     {
         _logger.LogInformation("[Controller]: Retrieving paint product stock by ID.");
 
-        var stock = await _paintProductStockService.GetByIdAsync(id);
+        var stock = await _paintProductStockService.GetAsync(id);
 
         if (stock is null)
         {

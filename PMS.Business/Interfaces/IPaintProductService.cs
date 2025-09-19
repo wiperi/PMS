@@ -2,10 +2,7 @@ using PMS.Business.DTO;
 
 namespace PMS.Business.Interfaces;
 
-public interface IPaintProductService
+public interface IPaintProductService : ICRUDService<CreatePaintProductDTO, GetPaintProductDTO>
 {
-    Task<GetPaintProductDTO> CreateAsync(CreatePaintProductDTO newProduct);
-    Task<IEnumerable<GetPaintProductDTO>> GetAllAsync();
-    Task<GetPaintProductDTO> GetByIdAsync(int id);
 }
 
